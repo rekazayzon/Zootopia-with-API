@@ -1,19 +1,4 @@
-import os
-import requests
-from dotenv import load_dotenv
-
-load_dotenv()
-API_KEY = os.getenv("API_KEY")
-API_URL = "https://" + "api.api-ninjas" + ".com/v1/animals"
-
-
-def fetch_animal_data(animal_name):
-    """Fetch animal data from the API Ninjas Animals API."""
-    headers = {"X-Api-Key": API_KEY}
-    params = {"name": animal_name}
-    response = requests.get(API_URL, headers=headers, params=params, timeout=10)
-    response.raise_for_status()
-    return response.json()
+import data_fetcher
 
 
 def serialize_animal(animal_obj):
@@ -48,15 +33,17 @@ def serialize_animal(animal_obj):
 
 
 def main():
-    """Prompts user for an animal name, fetches data from the API, and generates animals.html."""
+    """Prompts user for an animal name, fetches data via data_fetcher, and generates animals.html."""
     animal_name = input("Enter a name of an animal: ").strip()
-    animals_data = fetch_animal_data(animal_name)
+    animals_data = data_fetcher.fetch_data(animal_name)
 
     if not animals_data:
         output = (
-            f'<li class="cards__item" style="text-align: center; padding: 2rem;">'
-            f'<h2>The animal "{animal_name}" doesn\'t exist.</h2>'
-            f'</li>'
+            '<li class="cards__item" style="width: 100%; max-width: 600px; text-align:'
+            ' center; padding: 2rem;">'
+            f'<h2 style="white-space: normal; word-wrap: break-word;">The animal'
+            f' "{animal_name}" does not exist.</h2>'
+            '</li>'
         )
 
     else:
@@ -77,3 +64,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
