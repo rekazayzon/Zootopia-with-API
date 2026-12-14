@@ -1,9 +1,6 @@
 import json
 import requests
 
-# API Key
-# F0Q9xgIO3zaBMmnlKQWMRw2yF60oGieIr2oCxAQg
-
 def load_data(file_path):
     """ Loads a JSON file and returns the parsed data."""
     with open(file_path, "r", encoding="utf-8") as handle:
