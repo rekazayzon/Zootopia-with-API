@@ -25,7 +25,7 @@ Zootopia-with-API/
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com
+   git clone https://github.com/rekazayzon/Zootopia-with-API.git
    cd Zootopia-with-API
    ```
 
