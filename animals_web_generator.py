@@ -52,9 +52,17 @@ def main():
     animal_name = input("Enter a name of an animal: ").strip()
     animals_data = fetch_animal_data(animal_name)
 
-    output = ""
-    for animal_obj in animals_data:
-        output += serialize_animal(animal_obj)
+    if not animals_data:
+        output = (
+            f'<li class="cards__item" style="text-align: center; padding: 2rem;">'
+            f'<h2>The animal "{animal_name}" doesn\'t exist.</h2>'
+            f'</li>'
+        )
+
+    else:
+        output = ""
+        for animal_obj in animals_data:
+            output += serialize_animal(animal_obj)
 
     with open("animals_template.html", "r", encoding="utf-8") as template_file:
         template_content = template_file.read()
