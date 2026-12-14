@@ -1,5 +1,21 @@
 import json
+import os
 import requests
+from dotenv import load_dotenv
+
+load_dotenv()
+API_KEY = os.getenv("API_KEY")
+API_URL = "https://" + "api.api-ninjas" + ".com/v1/animals"
+
+
+def fetch_animal_data(animal_name):
+    """Fetch animal data from the API Ninjas Animals API."""
+    headers = {"X-Api-Key": API_KEY}
+    params = {"name": animal_name}
+    response = requests.get(API_URL, headers=headers, params=params, timeout=10)
+    response.raise_for_status()
+    return response.json()
+
 
 def load_data(file_path):
     """ Loads a JSON file and returns the parsed data."""
@@ -54,7 +70,7 @@ def get_available_skin_types(animals_data):
 
 def main():
     """Prompts user for a skin_type, filters animals, and generates animals.html."""
-    animals_data = load_data('animals_data.json')
+    animals_data = fetch_animal_data("Fox")
 
     available_skin_types = get_available_skin_types(animals_data)
     print("You may filter the animal data by skin type or view all the data. Available skin types: ")
