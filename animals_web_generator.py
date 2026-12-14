@@ -1,4 +1,3 @@
-import json
 import os
 import requests
 from dotenv import load_dotenv
@@ -17,12 +16,6 @@ def fetch_animal_data(animal_name):
     return response.json()
 
 
-def load_data(file_path):
-    """ Loads a JSON file and returns the parsed data."""
-    with open(file_path, "r", encoding="utf-8") as handle:
-        return json.load(handle)
-
-
 def serialize_animal(animal_obj):
     """Serializes a single animal dictionary into an HTML list item."""
     output = '<li class="cards__item">\n'
@@ -37,17 +30,16 @@ def serialize_animal(animal_obj):
     characteristics = animal_obj.get("characteristics", {})
 
     diet = characteristics.get("diet")
-
     if diet:
-        output += f"    <li><strong>Diet:</strong> {diet}<br/>\n"
+        output += f"    <li><strong>Diet:</strong> {diet}</li>\n"
 
     locations = animal_obj.get("locations")
     if locations:
-        output += f"    <li><strong>Location:</strong> {locations[0]}<br/>\n"
+        output += f"    <li><strong>Location:</strong> {locations[0]}</li>\n"
 
     animal_type = characteristics.get("type")
     if animal_type:
-        output += f"    <li><strong>Type:</strong> {animal_type}<br/>\n"
+        output += f"    <li><strong>Type:</strong> {animal_type}</li>\n"
 
     output += "  </ul>\n"
     output += "  </div>\n"
@@ -55,41 +47,14 @@ def serialize_animal(animal_obj):
     return output
 
 
-def get_available_skin_types(animals_data):
-  """Returns a sorted list of unique skin_type values from the dataset."""
-  skin_types = set()
-  for animal in animals_data:
-    characteristics = animal.get("characteristics", {})
-    skin_type = characteristics.get("skin_type")
-    if skin_type:
-      skin_types.add(skin_type)
-    else:
-      skin_types.add("Unknown")
-  return sorted(skin_types)
-
-
 def main():
-    """Prompts user for a skin_type, filters animals, and generates animals.html."""
-    animals_data = fetch_animal_data("Fox")
-
-    available_skin_types = get_available_skin_types(animals_data)
-    print("You may filter the animal data by skin type or view all the data. Available skin types: ")
-    print("- Any (including Unknown)")
-    for st in available_skin_types:
-        print(f"- {st}")
-
-    selected_skin_type = input("\nPlease enter a skin type from the list above (Or 'Any' for all): ").strip()
+    """Prompts user for an animal name, fetches data from the API, and generates animals.html."""
+    animal_name = input("Enter a name of an animal: ").strip()
+    animals_data = fetch_animal_data(animal_name)
 
     output = ""
     for animal_obj in animals_data:
-        characteristics = animal_obj.get("characteristics", {})
-        animal_skin_type = characteristics.get("skin_type") or "Unknown"
-
-        if (
-            selected_skin_type.lower() == "any"
-            or animal_skin_type.lower() == selected_skin_type.lower()
-        ):
-            output += serialize_animal(animal_obj)
+        output += serialize_animal(animal_obj)
 
     with open("animals_template.html", "r", encoding="utf-8") as template_file:
         template_content = template_file.read()
@@ -99,7 +64,8 @@ def main():
     with open("animals.html", "w", encoding="utf-8") as output_file:
         output_file.write(new_html_content)
 
-    print(f"\nWebsite successfully generated for skin type: {selected_skin_type}")
+    print("Website was successfully generated to the file animals.html.")
+
 
 if __name__ == "__main__":
     main()
